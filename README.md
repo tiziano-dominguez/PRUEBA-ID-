@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Impacto Digital · Portfolio de servicios
 
-## Getting Started
+Sitio de portfolio hecho con **Next.js 16** (App Router + Tailwind), **Supabase** (base de datos) y **Vercel** (hosting).
 
-First, run the development server:
+- Servicios y proyectos se leen de Supabase (se cachean 1 hora).
+- El formulario de contacto guarda los mensajes en la tabla `leads`.
+- Sin Supabase configurado, el sitio muestra datos de ejemplo (`src/lib/fallback.ts`).
+
+## 1. Configurar Supabase
+
+1. Crea un proyecto en https://supabase.com.
+2. En **SQL Editor**, ejecuta `supabase/schema.sql` (tablas + seguridad RLS) y luego `supabase/seed.sql` (datos de ejemplo).
+3. En **Project Settings → API**, copia la *Project URL* y la *anon / publishable key*.
+4. Copia `.env.example` a `.env.local` y pega esos valores.
+
+Para editar servicios o proyectos usa el **Table Editor** de Supabase. Los mensajes del formulario aparecen en la tabla `leads`.
+
+## 2. Desarrollo local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 3. Publicar en Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Sube este proyecto a un repositorio de GitHub.
+2. En https://vercel.com → **Add New → Project**, importa el repositorio.
+3. En **Environment Variables**, añade `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+4. **Deploy**. (También puedes usar la integración oficial de Supabase en el Marketplace de Vercel, que añade las variables automáticamente.)
 
-## Learn More
+## Estructura
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+supabase/schema.sql      Tablas services, projects, leads + políticas RLS
+supabase/seed.sql        Datos de ejemplo
+src/app/page.tsx         Página principal (hero, servicios, proyectos, proceso, contacto)
+src/app/actions.ts       Server Action del formulario de contacto
+src/components/ContactForm.tsx
+src/lib/data.ts          Lectura de datos desde Supabase (con caché)
+src/lib/supabase.ts      Cliente de Supabase
+src/app/globals.css      Colores de marca (variables --accent, --foreground…)
+```

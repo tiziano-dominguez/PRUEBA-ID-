@@ -1,14 +1,15 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+// Dirección pública del proyecto Supabase "Prueba ID".
+// No son secretos: la URL y la clave publicable están pensadas para ir en la página.
+// Si se cargan variables de entorno (en .env.local o en Vercel), tienen prioridad.
+const DEFAULT_URL = "https://kksfhogzxuvtqabjynqz.supabase.co";
+const DEFAULT_PUBLISHABLE_KEY = "sb_publishable_E4VCqV8zXoQ66U-TxFL4rQ_p6qPYS5j";
 
-/**
- * Cliente de Supabase para el servidor (sin sesión de usuario).
- * Devuelve null si faltan las variables de entorno, para que el sitio
- * funcione con datos de ejemplo mientras configuras Supabase.
- */
-export function getSupabase(): SupabaseClient | null {
-  if (!url || !publishableKey) return null;
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL || DEFAULT_URL;
+const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || DEFAULT_PUBLISHABLE_KEY;
+
+/** Cliente de Supabase para el servidor (sin sesión de usuario). */
+export function getSupabase(): SupabaseClient {
   return createClient(url, publishableKey, { auth: { persistSession: false } });
 }

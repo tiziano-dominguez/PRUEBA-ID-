@@ -28,9 +28,6 @@ export async function submitContact(
   if (fields.message.length < 10) return { status: "error", message: "Contanos un poco más (mínimo 10 caracteres).", fields };
 
   const supabase = getSupabase();
-  if (!supabase) {
-    return { status: "error", message: "El formulario aún no está conectado a Supabase.", fields };
-  }
 
   const { error } = await supabase.from("leads").insert({
     name: fields.name.slice(0, 120),

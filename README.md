@@ -16,7 +16,7 @@ GitHub (código) ──▶ Vercel (publica la página) ──▶ visitante
 
 ## Variables de entorno
 
-La página necesita la dirección de Supabase (no son secretas):
+La dirección de Supabase ya está escrita en `src/lib/supabase.ts` (no es secreta). Opcionalmente se puede cambiar con estas variables:
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://kksfhogzxuvtqabjynqz.supabase.co

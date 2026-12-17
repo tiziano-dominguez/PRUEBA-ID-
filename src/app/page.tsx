@@ -1,4 +1,4 @@
-import { getProjects, getServices } from "@/lib/data";
+import { projects, services } from "@/lib/content";
 import { ContactForm } from "@/components/ContactForm";
 import { CasesByCategory } from "@/components/CasesByCategory";
 
@@ -9,8 +9,7 @@ const steps = [
   { n: "04", title: "Medimos", text: "Analizamos resultados y mejoramos de forma continua." },
 ];
 
-export default async function Home() {
-  const [services, projects] = await Promise.all([getServices(), getProjects()]);
+export default function Home() {
 
   return (
     <>
@@ -108,7 +107,7 @@ export default async function Home() {
               Escríbenos y te respondemos en menos de 48 horas con próximos pasos.
             </p>
           </div>
-          <ContactForm services={services.map((s) => s.title)} />
+          <ContactForm />
         </section>
       </main>
 

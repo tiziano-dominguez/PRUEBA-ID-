@@ -1,7 +1,8 @@
 import type { Project, Service } from "./types";
 
-// Datos que se muestran solo si Supabase no está configurado.
-export const fallbackServices: Service[] = [
+// Contenido de la página (opción 2: se edita en el código).
+// Por ahora son ejemplos; en el paso 4 cargamos los servicios y casos reales.
+export const services: Service[] = [
   { id: "s1", slug: "estrategia-digital", title: "Estrategia digital", icon: "🧭",
     summary: "Definimos objetivos, públicos y canales para que tu presencia digital genere impacto medible.",
     features: ["Diagnóstico digital", "Plan de comunicación", "KPIs y medición"] },
@@ -10,11 +11,11 @@ export const fallbackServices: Service[] = [
     features: ["Diseño UX/UI", "Desarrollo a medida", "Accesibilidad y SEO"] },
 ];
 
-export const fallbackProjects: Project[] = [
-  { id: "p1", slug: "ejemplo-1", title: "Caso de ejemplo (sin Supabase)", client: "Cliente de ejemplo",
-    summary: "Este caso viene del código. Cuando Supabase esté conectado vas a ver los casos de la base de datos.",
+export const projects: Project[] = [
+  { id: "p1", slug: "ejemplo-1", title: "Caso de ejemplo", client: "Cliente de ejemplo",
+    summary: "Caso de ejemplo. Lo reemplazamos por los casos reales más adelante.",
     image_url: null, project_url: null, tags: ["Ejemplo"], service_id: "s1" },
-  { id: "p2", slug: "ejemplo-2", title: "Otro caso de ejemplo (sin Supabase)", client: "Cliente de ejemplo",
-    summary: "Este caso también viene del código.",
+  { id: "p2", slug: "ejemplo-2", title: "Otro caso de ejemplo", client: "Cliente de ejemplo",
+    summary: "Otro caso de ejemplo.",
     image_url: null, project_url: null, tags: ["Ejemplo"], service_id: "s2" },
 ];

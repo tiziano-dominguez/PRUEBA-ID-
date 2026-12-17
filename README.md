@@ -1,45 +1,52 @@
 # Impacto Digital · Portfolio de servicios
 
-Sitio de portfolio hecho con **Next.js 16** (App Router + Tailwind), **Supabase** (base de datos) y **Vercel** (hosting).
+Página de servicios hecha con **Next.js** (código de la página), **Supabase** (guarda los mensajes del formulario) y **Vercel** (la publica en internet).
 
-- Servicios y proyectos se leen de Supabase (se cachean 1 hora).
-- El formulario de contacto guarda los mensajes en la tabla `leads`.
-- Sin Supabase configurado, el sitio muestra datos de ejemplo (`src/lib/fallback.ts`).
+## Cómo funciona
 
-## 1. Configurar Supabase
+```
+GitHub (código) ──▶ Vercel (publica la página) ──▶ visitante
+                                                     │ envía el formulario
+                         Supabase (tabla leads) ◀────┘
+```
 
-1. Crea un proyecto en https://supabase.com.
-2. Las tablas están en `supabase/migrations/` y los datos de ejemplo en `supabase/seed.sql`. Se suben con `npx supabase db push`.
-3. En **Project Settings → API**, copia la *Project URL* y la *anon / publishable key*.
-4. Copia `.env.example` a `.env.local` y pega esos valores.
+- Los **servicios y casos** están en `src/lib/content.ts` (se editan en el código).
+- Los **mensajes del formulario** se guardan en Supabase, en la tabla `leads`. Se ven en Supabase → Table Editor → `leads`.
+- Cada cambio que se guarda en GitHub se publica solo en Vercel.
 
-Para editar servicios o proyectos usa el **Table Editor** de Supabase. Los mensajes del formulario aparecen en la tabla `leads`.
+## Variables de entorno
 
-## 2. Desarrollo local
+La página necesita la dirección de Supabase (no son secretas):
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://kksfhogzxuvtqabjynqz.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+- En tu computadora: en el archivo `.env.local` (no se sube a GitHub).
+- En Vercel: Project → Settings → Environment Variables.
+
+## Base de datos
+
+Los cambios de la base quedan guardados como migraciones en `supabase/migrations/`.
+
+## Desarrollo local
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre http://localhost:3000.
-
-## 3. Publicar en Vercel
-
-1. Sube este proyecto a un repositorio de GitHub.
-2. En https://vercel.com → **Add New → Project**, importa el repositorio.
-3. En **Environment Variables**, añade `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-4. **Deploy**. (También puedes usar la integración oficial de Supabase en el Marketplace de Vercel, que añade las variables automáticamente.)
+Abrí http://localhost:3000.
 
 ## Estructura
 
 ```
-supabase/migrations/     Tablas services, projects, leads + seguridad RLS
-supabase/seed.sql        Datos de ejemplo
-src/app/page.tsx         Página principal (hero, servicios, proyectos, proceso, contacto)
-src/app/actions.ts       Server Action del formulario de contacto
-src/components/ContactForm.tsx
-src/lib/data.ts          Lectura de datos desde Supabase (con caché)
-src/lib/supabase.ts      Cliente de Supabase
-src/app/globals.css      Colores de marca (variables --accent, --foreground…)
+src/app/page.tsx                 Página principal
+src/app/actions.ts               Guarda el formulario en Supabase
+src/components/ContactForm.tsx   Formulario (nombre y apellido, email, consulta)
+src/components/CasesByCategory.tsx  Casos filtrados por categoría
+src/lib/content.ts               Servicios y casos
+src/lib/supabase.ts              Conexión con Supabase
+supabase/migrations/             Tabla leads + reglas de seguridad
 ```

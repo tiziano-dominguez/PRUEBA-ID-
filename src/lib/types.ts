@@ -16,4 +16,5 @@ export type Project = {
   image_url: string | null;
   project_url: string | null;
   tags: string[];
+  service_id: string | null;
 };

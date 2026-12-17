@@ -9,7 +9,7 @@ Sitio de portfolio hecho con **Next.js 16** (App Router + Tailwind), **Supabase*
 ## 1. Configurar Supabase
 
 1. Crea un proyecto en https://supabase.com.
-2. En **SQL Editor**, ejecuta `supabase/schema.sql` (tablas + seguridad RLS) y luego `supabase/seed.sql` (datos de ejemplo).
+2. Las tablas están en `supabase/migrations/` y los datos de ejemplo en `supabase/seed.sql`. Se suben con `npx supabase db push`.
 3. En **Project Settings → API**, copia la *Project URL* y la *anon / publishable key*.
 4. Copia `.env.example` a `.env.local` y pega esos valores.
 
@@ -28,13 +28,13 @@ Abre http://localhost:3000.
 
 1. Sube este proyecto a un repositorio de GitHub.
 2. En https://vercel.com → **Add New → Project**, importa el repositorio.
-3. En **Environment Variables**, añade `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. En **Environment Variables**, añade `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 4. **Deploy**. (También puedes usar la integración oficial de Supabase en el Marketplace de Vercel, que añade las variables automáticamente.)
 
 ## Estructura
 
 ```
-supabase/schema.sql      Tablas services, projects, leads + políticas RLS
+supabase/migrations/     Tablas services, projects, leads + seguridad RLS
 supabase/seed.sql        Datos de ejemplo
 src/app/page.tsx         Página principal (hero, servicios, proyectos, proceso, contacto)
 src/app/actions.ts       Server Action del formulario de contacto

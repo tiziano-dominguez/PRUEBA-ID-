@@ -1,5 +1,6 @@
 import { getProjects, getServices } from "@/lib/data";
 import { ContactForm } from "@/components/ContactForm";
+import { CasesByCategory } from "@/components/CasesByCategory";
 
 const steps = [
   { n: "01", title: "Escuchamos", text: "Entendemos tu misión, tu público y lo que necesitas lograr." },
@@ -20,7 +21,7 @@ export default async function Home() {
           </a>
           <div className="hidden gap-8 text-sm font-medium text-muted sm:flex">
             <a href="#servicios" className="hover:text-foreground">Servicios</a>
-            <a href="#proyectos" className="hover:text-foreground">Proyectos</a>
+            <a href="#proyectos" className="hover:text-foreground">Casos</a>
             <a href="#proceso" className="hover:text-foreground">Proceso</a>
           </div>
           <a href="#contacto" className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background hover:opacity-90">
@@ -78,35 +79,9 @@ export default async function Home() {
 
         {/* Proyectos */}
         <section id="proyectos" className="scroll-mt-20 mx-auto max-w-6xl px-6 py-20">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Proyectos</h2>
-          <p className="mt-3 max-w-2xl text-muted">Algunos trabajos de los que estamos orgullosos.</p>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {projects.map((p) => (
-              <article key={p.id} className="overflow-hidden rounded-2xl border border-line bg-card">
-                {p.image_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.image_url} alt={p.title} className="aspect-video w-full object-cover" />
-                ) : (
-                  <div className="aspect-video w-full bg-gradient-to-br from-accent/80 to-foreground" aria-hidden="true" />
-                )}
-                <div className="p-7">
-                  {p.client && <p className="text-sm font-medium text-accent">{p.client}</p>}
-                  <h3 className="mt-1 text-xl font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-muted">{p.summary}</p>
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    {p.tags.map((t) => (
-                      <span key={t} className="rounded-full border border-line px-3 py-1 text-xs">{t}</span>
-                    ))}
-                    {p.project_url && (
-                      <a href={p.project_url} target="_blank" rel="noopener noreferrer" className="ml-auto text-sm font-semibold underline underline-offset-4">
-                        Ver proyecto →
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Casos</h2>
+          <p className="mt-3 max-w-2xl text-muted">Trabajos de ejemplo, ordenados por tipo de servicio.</p>
+          <CasesByCategory services={services} projects={projects} />
         </section>
 
         {/* Proceso */}

@@ -34,7 +34,7 @@ export async function getProjects(): Promise<Project[]> {
 
   const { data, error } = await supabase
     .from("projects")
-    .select("id, slug, title, client, summary, image_url, project_url, tags")
+    .select("id, slug, title, client, summary, image_url, project_url, tags, service_id")
     .eq("published", true)
     .order("sort_order");
 

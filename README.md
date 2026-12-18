@@ -26,6 +26,20 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 - En tu computadora: en el archivo `.env.local` (no se sube a GitHub).
 - En Vercel: Project → Settings → Environment Variables.
 
+## Emails (Resend)
+
+Cuando llega una consulta, `src/lib/email.ts` manda:
+1. un aviso al equipo (a `CONTACT_TO_EMAIL`), y
+2. una confirmación al visitante (solo cuando el dominio está verificado en Resend y se define `RESEND_FROM`).
+
+Variables que se cargan en Vercel (son secretas, no van en el código):
+
+```
+RESEND_API_KEY=re_...
+CONTACT_TO_EMAIL=tu@email.org
+RESEND_FROM=Impacto Digital <hola@tudominio.org>   # opcional, con dominio verificado
+```
+
 ## Base de datos
 
 Los cambios de la base quedan guardados como migraciones en `supabase/migrations/`.

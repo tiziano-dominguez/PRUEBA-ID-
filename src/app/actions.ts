@@ -1,6 +1,7 @@
 "use server";
 
 import { getSupabase } from "@/lib/supabase";
+import { sendLeadEmails } from "@/lib/email";
 
 export type ContactState = {
   status: "idle" | "success" | "error";
@@ -39,6 +40,8 @@ export async function submitContact(
     console.error("Error guardando el mensaje:", error.message);
     return { status: "error", message: "No pudimos enviar tu mensaje. Probá de nuevo.", fields };
   }
+
+  await sendLeadEmails(fields);
 
   return { status: "success", message: "¡Gracias! Te vamos a responder muy pronto." };
 }
